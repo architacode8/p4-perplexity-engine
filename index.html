@@ -278,6 +278,136 @@ main {
 }
 .slide-counter b { color: var(--magenta); }
 
+/* Slide 01 — Neon Headline Intro */
+.intro-slide {
+  display: none;
+  min-height: calc(100vh - 136px);
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.intro-slide.active {
+  display: flex;
+  flex-direction: column;
+}
+.intro-inner {
+  position: relative;
+  z-index: 3;
+  max-width: 920px;
+  margin: 0 auto;
+}
+.intro-eye {
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  padding: 3px;
+  background: conic-gradient(from 0deg, var(--magenta), var(--orange), var(--yellow), var(--green), var(--cyan), var(--uv), var(--magenta));
+  box-shadow: 0 0 46px rgba(0, 240, 255, 0.45), 0 0 80px rgba(255, 31, 143, 0.35);
+  animation: spinSlow 18s linear infinite;
+}
+.intro-eye img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  animation: spinSlowReverse 18s linear infinite;
+}
+.intro-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--green);
+  border: 1px solid rgba(57, 255, 20, 0.45);
+  padding: 5px 14px;
+  background: rgba(57, 255, 20, 0.06);
+  margin-bottom: 18px;
+}
+.intro-title {
+  margin: 0;
+  font-size: clamp(3.6rem, 12vw, 9.4rem);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+  color: #ffffff;
+  text-shadow: -4px 0 0 var(--cyan), 4px 0 0 var(--magenta), 0 0 60px rgba(139, 44, 245, 0.6);
+}
+.intro-sub {
+  margin: 18px auto 30px;
+  max-width: 580px;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: #d6daff;
+}
+.intro-cta {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 15px 32px;
+  border: none;
+  background: var(--cyan);
+  color: #030305;
+  cursor: pointer;
+  box-shadow: 5px 5px 0 var(--magenta), 0 0 36px rgba(0, 240, 255, 0.45);
+  transition: transform 0.16s, box-shadow 0.16s;
+}
+.intro-cta:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 var(--magenta), 0 0 50px rgba(255, 31, 143, 0.6);
+}
+
+/* Final Slide — Summary Visual */
+.flow-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 12px;
+  margin: 20px 0 28px;
+}
+.flow-node {
+  position: relative;
+  padding: 18px 16px;
+  background: #040408;
+  border: 1px solid var(--hair);
+  border-top: 3px solid var(--c, var(--cyan));
+}
+.flow-node .step-n {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--mute);
+  text-transform: uppercase;
+}
+.flow-node b {
+  display: block;
+  font-size: 17px;
+  margin: 6px 0 4px;
+  color: var(--c, var(--cyan));
+}
+.flow-node span {
+  font-size: 13px;
+  color: #cfd3ee;
+}
+.spectrum-bar {
+  height: 16px;
+  border: 1px solid var(--hair);
+  background: linear-gradient(90deg, var(--green) 0%, var(--cyan) 32%, var(--yellow) 64%, var(--orange) 84%, var(--magenta) 100%);
+  box-shadow: 0 0 24px rgba(0, 240, 255, 0.2);
+  margin: 12px 0 8px;
+}
+.spectrum-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--mute);
+}
+
 .exp-inner {
   position: relative;
   z-index: 2;
@@ -744,6 +874,7 @@ footer {
 <nav class="rail" aria-label="Primary navigation">
   <a class="brand" href="#top"><img src="assets/eye.jpg" alt="Eye Icon"><span>PERPLEXITY</span></a>
   <div class="rail-links" id="railLinks">
+    <a href="#slideIntro" class="on">Intro</a>
     <a href="#exp01">01 Engine</a>
     <a href="#exp02">02 3D Dist</a>
     <a href="#exp03">03 Studio</a>
@@ -751,6 +882,7 @@ footer {
     <a href="#exp05">05 Bigram</a>
     <a href="#exp06">06 Sandbox</a>
     <a href="#exp07">07 Math</a>
+    <a href="#slideSummary">Summary</a>
   </div>
   <select class="rail-select" id="modelSelect" aria-label="Choose language model">
     <option value="Xenova/distilgpt2">DISTILGPT-2 (LOCAL)</option>
@@ -759,8 +891,21 @@ footer {
 </nav>
 
 <main>
+  <!-- SLIDE 01 — NEON HEADLINE INTRO -->
+  <section class="exp-section intro-slide active" id="slideIntro" data-title="Perplexity">
+    <div class="exp-bg-warp"></div>
+    <video class="exp-bg-video" src="assets/ambient.mp4" autoplay loop muted playsinline></video>
+    <div class="intro-inner">
+      <div class="intro-eye"><img src="assets/eye.jpg" alt="Optical Perplexity Portal"></div>
+      <div class="intro-badge">DistilGPT-2 runs locally in your browser</div>
+      <h1 class="intro-title">PERPLEXITY</h1>
+      <p class="intro-sub">How a language model predicts every token, measures its own surprise, and turns uncertainty into one number.</p>
+      <button class="intro-cta" id="startLabBtn">Start Presentation →</button>
+    </div>
+  </section>
+
   <!-- EXPERIMENT 01 — THE PERPLEXITY ENGINE -->
-  <section class="exp-section active" id="exp01" data-title="The Perplexity Engine">
+  <section class="exp-section" id="exp01" data-title="The Perplexity Engine">
     <div class="exp-bg-blocks"></div>
     <div class="exp-inner">
       <div class="exp-header reveal">
@@ -1111,6 +1256,70 @@ footer {
       </div>
     </div>
   </section>
+  <!-- SLIDE 09 — SUMMARY VISUAL -->
+  <section class="exp-section" id="slideSummary" data-title="Summary Visual">
+    <div class="exp-bg-spiral"></div>
+    <div class="exp-bg-thermal"></div>
+    <div class="exp-inner">
+      <div class="exp-header reveal">
+        <div>
+          <div class="exp-num">SUMMARY // THE COMPLETE PICTURE</div>
+          <h2 class="exp-title">From Words to Perplexity</h2>
+        </div>
+        <div class="step-block">
+          <div class="step-label">The Big Idea</div>
+          <p class="step-text">Perplexity is just the average number of equally likely choices the model feels torn between at each token.</p>
+        </div>
+      </div>
+
+      <div class="workspace reveal">
+        <div class="flow-grid">
+          <div class="flow-node" style="--c: var(--cyan);">
+            <div class="step-n">01 // Input</div>
+            <b>Tokens</b>
+            <span>Text is split into subword pieces (tokens).</span>
+          </div>
+          <div class="flow-node" style="--c: var(--uv);">
+            <div class="step-n">02 // Prediction</div>
+            <b>Probability P</b>
+            <span>Model guesses P(token | previous tokens).</span>
+          </div>
+          <div class="flow-node" style="--c: var(--magenta);">
+            <div class="step-n">03 // Surprise</div>
+            <b>−log₂ P</b>
+            <span>Low probability = high surprisal in bits.</span>
+          </div>
+          <div class="flow-node" style="--c: var(--yellow);">
+            <div class="step-n">04 // Average</div>
+            <b>Entropy H</b>
+            <span>Mean surprisal across all N tokens.</span>
+          </div>
+          <div class="flow-node" style="--c: var(--green);">
+            <div class="step-n">05 // Result</div>
+            <b>PP = 2^H</b>
+            <span>Effective number of choices per step.</span>
+          </div>
+        </div>
+
+        <div style="margin: 18px 0 24px;">
+          <div style="font-family:var(--mono); font-size:11px; letter-spacing:0.14em; color:var(--mute); text-transform:uppercase;">PERPLEXITY SPECTRUM</div>
+          <div class="spectrum-bar"></div>
+          <div class="spectrum-labels">
+            <span>PP ≈ 1–5 (Predictable / Natural)</span>
+            <span>PP ≈ 15–50 (Creative / Ambiguous)</span>
+            <span>PP ≈ 100+ (Surprising / Scrambled)</span>
+          </div>
+        </div>
+
+        <div id="summaryRecap"></div>
+
+        <div class="btn-row" style="margin-top:22px;">
+          <button class="act-btn" id="restartBtn">↺ Restart Slideshow</button>
+          <button class="act-btn ghost" id="jumpEngineBtn">Jump to 01 Engine</button>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <div class="slide-dock" role="navigation" aria-label="Slide controls">
@@ -1235,7 +1444,34 @@ function showSlide(index, dir = 1){
   if (slides[next].id === "exp02") {
     requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
   }
+  if (slides[next].id === "slideSummary") {
+    renderSummary();
+  }
 }
+
+function renderSummary(){
+  const box = $("summaryRecap");
+  if (!box) return;
+  if (history.length > 0) {
+    const best = history.reduce((a, b) => a.pp < b.pp ? a : b);
+    const worst = history.reduce((a, b) => a.pp > b.pp ? a : b);
+    box.innerHTML = `<div class="metrics">
+      <div class="metric"><span>Sentences Tested</span><b>${history.length}</b><small>this session</small></div>
+      <div class="metric"><span>Lowest Perplexity</span><b>${fmt(best.pp)}</b><small>${esc(best.text.slice(0, 26))}</small></div>
+      <div class="metric hot"><span>Highest Perplexity</span><b>${fmt(worst.pp)}</b><small>${esc(worst.text.slice(0, 26))}</small></div>
+    </div>`;
+  } else {
+    box.innerHTML = `<div class="metrics">
+      <div class="metric"><span>Natural Text</span><b>~12</b><small>“I love Python”</small></div>
+      <div class="metric"><span>Factual Prompt</span><b>~6</b><small>“The capital of France is Paris”</small></div>
+      <div class="metric hot"><span>Scrambled Words</span><b>~400+</b><small>“Python love I”</small></div>
+    </div>`;
+  }
+}
+
+$("startLabBtn").onclick = () => showSlide(1, 1);
+$("restartBtn").onclick = () => showSlide(0, -1);
+$("jumpEngineBtn").onclick = () => showSlide(1, -1);
 
 $("prevSlide").onclick = () => showSlide(currentSlide - 1, -1);
 $("nextSlide").onclick = () => showSlide(currentSlide + 1, 1);
